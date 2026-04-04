@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import SearchBar from './component/SearchBar';
-import MovieCard from './component/Moviecard';
+import MovieCard from './component/MovieCard';
 import { Link } from 'react-router-dom';
 
 const API_URL = 'https://api.themoviedb.org/3';
