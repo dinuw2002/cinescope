@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
-import { GlobalContext } from './context/GlobalContext';
+import { GlobalContext } from '../context/GlobalContext';
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const API_URL = 'https://api.themoviedb.org/3';
-const IMAGE_PATH = 'https://image.tmdb.org/t/p/original'; // High Res for background
+const IMAGE_PATH = 'https://image.tmdb.org/t/p/original';
 
 const MovieDetail = () => {
   const { id } = useParams();
@@ -47,17 +47,17 @@ const MovieDetail = () => {
     fetchMovie();
   }, [id]);
 
-  // Loading State
+ 
   if (!movie) return <div className="text-white text-center mt-20 text-2xl animate-pulse">Loading details...</div>;
 
-  // Check if movie is already in lists to update button state
+  
   let storedMovieInWatchlist = watchlist.find((o) => o.id === Number(id));
   let storedMovieInWatched = watched.find((o) => o.id === Number(id));
 
-  // Disable "Watchlist" if it's already there OR if we have already watched it
+  
   const watchlistDisabled = storedMovieInWatchlist ? true : storedMovieInWatched ? true : false;
   
-  // Disable "Watched" if we have already watched it
+  
   const watchedDisabled = storedMovieInWatched ? true : false;
 
   return (
