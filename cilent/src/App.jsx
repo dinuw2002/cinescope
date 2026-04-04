@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 
 const API_URL = 'https://api.themoviedb.org/3';
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+const SERVER_URL = import.meta.env.SERVER_URL;
 
 function App() {
   const [movies, setMovies] = useState([]);
@@ -39,7 +40,7 @@ function App() {
 
     try {
       if (isAi) {
-        const aiResponse = await axios.post('http://localhost:5000/api/mood-search', { mood: query });
+        const aiResponse = await axios.post(`${SERVER_URL}/api/mood-search`, { mood: query });
         const titles = aiResponse.data.titles;
 
         const movieResults = await Promise.all(
