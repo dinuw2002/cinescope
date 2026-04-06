@@ -69,36 +69,42 @@ function App() {
   return (
     <div className="bg-slate-900 min-h-screen text-white pb-20 selection:bg-purple-500 selection:text-white">
       
-      <header className="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-white/10 py-4 px-4 md:px-8">
-  <div className="container mx-auto flex flex-wrap md:flex-nowrap items-center justify-between gap-y-4">
-    
-    
-    <div 
-      className="cursor-pointer group flex items-center gap-2 order-1" 
-      onClick={fetchTrending}
-    
-    >
-      <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg shadow-lg group-hover:rotate-12 transition-transform"></div>
-      <h1 className="text-xl font-black bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent tracking-tighter">
-        CINESCOPE
-      </h1>
-    </div>
-
-    
-    <div className="hidden md:block absolute left-1/2 -translate-x-1/2 w-full max-w-2xl px-4">
-      <SearchBar onSearch={handleSearch} isLoading={loading} />
-    </div>
-
-    
-    <div className="order-2 md:order-3 flex items-center gap-4">
-      <Link 
-        to="/watchlist" 
-        className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-bold transition-all shadow-lg shadow-purple-500/20 flex items-center gap-2"
-      >
-        <span>📂</span>
-        <span className="hidden sm:inline">My Watchlist</span>
-      </Link>
       
+<header className="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-white/10 py-4 px-4 md:px-8">
+  <div className="container mx-auto">
+    {/* DESKTOP VIEW */}
+    <div className="hidden md:grid grid-cols-3 items-center">
+      
+      {/* 1. LOGO (Left Column) */}
+      <div className="flex items-center gap-2 cursor-pointer justify-start" onClick={fetchTrending}>
+        <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg"></div>
+        <h1 className="text-xl font-black tracking-tighter">CINESCOPE</h1>
+      </div>
+
+      {/* 2. SEARCH BAR (Center Column) */}
+      <div className="flex-1 max-w-2xl mx-auto w-full px-4">
+        <SearchBar onSearch={handleSearch} isLoading={loading} />
+      </div>
+
+      {/* 3. WATCHLIST (Right Column) */}
+      <div className="flex justify-end">
+        <Link to="/watchlist" className="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all">
+          <span>📂</span>
+          <span>My Watchlist</span>
+        </Link>
+      </div>
+    </div>
+
+    {/* MOBILE VIEW */}
+    <div className="md:hidden flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2" onClick={fetchTrending}>
+          <div className="w-7 h-7 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg"></div>
+          <h1 className="text-lg font-black tracking-tighter">CINESCOPE</h1>
+        </div>
+        <Link to="/watchlist" className="p-2 bg-slate-800 rounded-lg">📂</Link>
+      </div>
+      <SearchBar onSearch={handleSearch} isLoading={loading} />
     </div>
   </div>
 </header>
